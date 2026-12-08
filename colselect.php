@@ -1,5 +1,15 @@
 <?php
 include('verifica_login.php');
+include('connect.php');
+$sql = 'select * from colaborador order by nome';
+$pesqnome = '';
+if (isset($_POST['submit'])) {
+    $pesqnome = $_POST['pesqnome'];
+    $sql = "select * from colaborador 
+            where nome like '%$pesqnome%'
+               or email like '%$pesqnome%' order by nome";
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -36,31 +46,36 @@ include('verifica_login.php');
             <div class="col-6"></div>
         </div>
         <br>
-        <div class="row">
-            <div class="col">
-                <input type="text" class="form-control" name="pesqnome"
-                   placeholder="Pesquisa parcial" style="width: 300px;">
+        <form method="post">
+            <div class="row">
+                <div class="col">
+                    <input type="text" class="form-control" name="pesqnome"
+                        placeholder="Pesquisa parcial" style="width: 300px;"
+                        value="<?php echo $pesqnome; ?>">
+                </div>
+                <div class="col">
+                    <button type="submit" name="submit" class="btn-subtle theme-primary"
+                        style="width: 10rem;">Consultar</button>
+                </div>
+                <div class="col">
+                    <a href="colselect.php">
+                        <button type="button" class="btn-subtle theme-primary"
+                            style="width: 10rem;">Limpar</button>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="colinsert.php">
+                        <button type="button" class="btn-subtle theme-primary" style="width: 10rem;">Incluir</button>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="menu.php">
+                        <button type="button" name="sair" class="btn-subtle theme-primary"
+                            style="width: 10rem;">Sair</button>
+                    </a>
+                </div>
             </div>
-            <div class="col">
-                <button type="submit" name="submit" class="btn-subtle theme-primary" 
-                 style="width: 10rem;">Consultar</button>
-            </div>
-            <div class="col">
-                <a href="colselect.php">
-                <button type="button"  class="btn-subtle theme-primary" 
-                 style="width: 10rem;">Limpar</button>
-                </a>
-            </div>
-            <div class="col">
-                <button type="button"  class="btn-subtle theme-primary"  style="width: 10rem;">Incluir</button>
-            </div>
-            <div class="col">
-                <a href="menu.php">
-                    <button type="button" name="sair" class="btn-subtle theme-primary" 
-                    style="width: 10rem;">Sair</button>
-                </a>
-            </div>
-        </div>
+        </form>
     </div>
 
 
@@ -69,31 +84,34 @@ include('verifica_login.php');
         <table class="table table-striped">
             <thead>
                 <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">First</th>
-                    <th scope="col">Last</th>
-                    <th scope="col">Handle</th>
+                    <th scope="col">Id</th>
+                    <th scope="col">Nome</th>
+                    <th scope="col">email</th>
+                    <th scope="col">Master</th>
+                    <th scope="col">Operação</th>
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <th scope="row">1</th>
-                    <td>Mark</td>
-                    <td>Otto</td>
-                    <td>@mdo</td>
-                </tr>
-                <tr>
-                    <th scope="row">2</th>
-                    <td>Jacob</td>
-                    <td>Thornton</td>
-                    <td>@fat</td>
-                </tr>
-                <tr>
-                    <th scope="row">3</th>
-                    <td>John</td>
-                    <td>Doe</td>
-                    <td>@social</td>
-                </tr>
+                <?php
+                $result = mysqli_query($con, $sql);
+                if ($result) {
+                    while ($row = mysqli_fetch_assoc($result)) {
+                        echo "<tr>
+                     <td>" . $row['id'] . "</td>
+                     <td>" . $row['nome'] . "</td>
+                     <td>" . $row['email'] . "</td>
+                     <td>" . $row['master'] . "</td>
+                     <td> 
+                        <a href='colupdate.php?updateid={$row['id']}'>
+                        <button type='button' class='btn btn-dark'>
+                            Alterar</button></a>
+                        <a href='coldelete.php?deleteid={$row['id']}'>
+                        <button type='button' class='btn btn-dark'>
+                            Excluir</button></a>                        
+                     </td></tr>";
+                    }
+                }
+                ?>
             </tbody>
         </table>
     </div>
