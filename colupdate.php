@@ -8,25 +8,25 @@ $row = mysqli_fetch_assoc($result);
 $nome = $row['nome'];
 $email = $row['email'];
 $master= $row['master'];
-
-
+echo 'ok';
 if (isset($_POST['submit'])) {
     $nome = $_POST['nome'];
     $email = $_POST['email'];
     $master = $_POST['master'];
 
     // Regras de validação
-
-    // Gravando no banco
-    $sql = 'insert into colaborador (nome, email, master) 
-    values ("' . $nome . '","' . $email . '","' . $master . 
-    '")';
-    $result = mysqli_query($con, $sql);
-    if ($result) {
-        header('Location: colselect.php');
-    } else {
-        die(mysqli_error($con));
-    }
+        // Gravando no banco
+        $sql = 'update colaborador set nome ="' . $nome . 
+               '", email= "' . $email . 
+               '", master="' . $master . 
+               '" where id =' . $id;
+        
+        $result = mysqli_query($con, $sql);
+        if ($result) {
+           header('Location: colselect.php');
+        } else {
+            die(mysqli_error($con));
+        }
 }
 
 ?>
@@ -79,8 +79,8 @@ if (isset($_POST['submit'])) {
                 <div class="form-field">
                     <label class="form-label" style="color:white;">Master</label>
                     <select class="form-control" name="master" style="width: 10rem;">
-                        <option value="S">Sim</option>
-                        <option value="N" selected>Não</option>
+                        <option value="S" <?php if($master=='S') echo "selected"; ?>>Sim</option>
+                        <option value="N" <?php if($master=='N') echo "selected"; ?>>Não</option>
                     </select>
                 </div>
             </div>
@@ -98,6 +98,7 @@ if (isset($_POST['submit'])) {
                 <div class="col-6"></div>
             </div>
         </form>
+       
     </div>
 
 

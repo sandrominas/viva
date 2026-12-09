@@ -1,23 +1,24 @@
 <?php
 include('verifica_login.php');
 include('connect.php');
+
+$nome = '';
+$email = '';
 if (isset($_POST['submit'])) {
     $nome = $_POST['nome'];
     $email = $_POST['email'];
     $master = $_POST['master'];
-
-    // Regras de validação
-
-    // Gravando no banco
-    $sql = 'insert into colaborador (nome, email, master) 
-    values ("' . $nome . '","' . $email . '","' . $master . 
-    '")';
-    $result = mysqli_query($con, $sql);
-    if ($result) {
-        header('Location: colselect.php');
-    } else {
-        die(mysqli_error($con));
-    }
+  
+        // Gravando no banco
+        $sql = 'insert into colaborador (nome, email, master) 
+        values ("' . $nome . '","' . $email . '","' . $master . '")';
+        $result = mysqli_query($con, $sql);
+        if ($result) {
+            header('Location: colselect.php');
+        } else {
+            die(mysqli_error($con));
+        }
+  
 }
 
 ?>
@@ -60,10 +61,10 @@ if (isset($_POST['submit'])) {
 
             <div class="row">
                 <label class="form-label mb-2" style="color:white; text-align: left;">Nome</label>
-                <input type="text" class="form-control" name="nome" id="nome" style="width: 35rem;">
+                <input type="text" class="form-control" name="nome" id="nome" style="width: 35rem;" value="<?php echo $nome;?>">
 
                 <label class="form-label mb-2" style="color:white; text-align: left;">email</label>
-                <input type="email" class="form-control" name="email" id="email" style="width: 35rem;">
+                <input type="email" class="form-control" name="email" id="email" style="width: 35rem;" value="<?php echo $email;?>">
 
                 <div class="form-field">
                     <label class="form-label" style="color:white;">Master</label>
@@ -87,6 +88,7 @@ if (isset($_POST['submit'])) {
                 <div class="col-6"></div>
             </div>
         </form>
+       
     </div>
 
 
